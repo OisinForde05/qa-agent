@@ -94,3 +94,17 @@ prescribed by the documentation above:
   Reference supplied for entity removal and cascading operations.
 
 Added: 15 November 2026.
+
+## Jira requirement previews
+
+- [Atlassian - Document Format](https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/)
+  Used to understand Jira's structured text and convert supported nodes into a plain-text requirement preview.
+
+- [Atlassian - Ordered List](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/orderedList/)
+  Used to preserve numbered-list ordering and the starting number.
+
+Accessed: 30 November 2026.
+
+The initial mapper supports common text and list nodes. Unsupported node
+types produce an error rather than being silently discarded. Acceptance
+criteria remain empty until supplied during human review.
