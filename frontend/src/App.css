@@ -466,3 +466,71 @@
   border-radius: 4px;
   overflow-wrap: anywhere;
 }
+
+.jira-panel {
+  margin-bottom: 24px;
+}
+
+.jira-panel > h2 {
+  margin-top: 0;
+}
+
+.jira-preview-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.jira-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.jira-input-row input {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  color: #202938;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+}
+
+.jira-input-row button {
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1d4ed8;
+  border: 1px solid #1d4ed8;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.jira-input-row button:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.jira-input-row button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.jira-input-row input:focus-visible,
+.jira-input-row button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.jira-preview {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #dce1e8;
+  overflow-wrap: anywhere;
+}
+
+.jira-preview h3 {
+  margin-top: 12px;
+}

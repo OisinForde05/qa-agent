@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import RequirementForm from './RequirementForm'
 import RequirementList from './RequirementList'
+import JiraRequirementForm from './JiraRequirementForm'
 
 type ServiceStatus = 'checking' | 'connected' | 'unavailable'
 
@@ -79,6 +80,8 @@ function App() {
           Cannot connect to the backend. Start it and refresh this page.
         </p>
       )}
+
+      <JiraRequirementForm />
 
       <div className="form-panel">
         <RequirementForm
