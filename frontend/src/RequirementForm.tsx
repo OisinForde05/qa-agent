@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import JiraRequirementForm from './JiraRequirementForm'
 
 type Requirement = {
   id: number
@@ -113,7 +114,11 @@ function RequirementForm({ onSaved }: RequirementFormProps) {
 }
 
   return (
-    <section className="requirement-panel">
+  <>
+    <JiraRequirementForm />
+
+    <div className="form-panel">
+      <section className="requirement-panel">
       <h2>Submit a requirement</h2>
       <p>Enter a requirement to validate and save it.</p>
 
@@ -169,8 +174,10 @@ function RequirementForm({ onSaved }: RequirementFormProps) {
           <p>{submitted.acceptanceCriteria}</p>
         </section>
       )}
-    </section>
-  )
+      </section>
+    </div>
+  </>
+)
 }
 
 export default RequirementForm

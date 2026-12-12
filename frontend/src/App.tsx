@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import RequirementForm from './RequirementForm'
 import RequirementList from './RequirementList'
-import JiraRequirementForm from './JiraRequirementForm'
 
 type ServiceStatus = 'checking' | 'connected' | 'unavailable'
 
@@ -81,15 +80,11 @@ function App() {
         </p>
       )}
 
-      <JiraRequirementForm />
+      <RequirementForm
+      onSaved={() => setRequirementsVersion((version) => version + 1)}
+      />
 
-      <div className="form-panel">
-        <RequirementForm
-          onSaved={() => setRequirementsVersion((version) => version + 1)}
-        />
-      </div>
-
-      <RequirementList refreshKey={requirementsVersion} />
+    <RequirementList refreshKey={requirementsVersion} />
     </main>
   )
 }
