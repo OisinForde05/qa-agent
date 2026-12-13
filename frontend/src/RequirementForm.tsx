@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import JiraRequirementForm from './JiraRequirementForm'
+import type { JiraRequirementPreview } from './JiraRequirementForm'
 
 type Requirement = {
   id: number
@@ -113,9 +114,36 @@ function RequirementForm({ onSaved }: RequirementFormProps) {
   }
 }
 
+function handleUsePreview(preview: JiraRequirementPreview) {
+  if (submitting) return
+
+  const hasContent = Boolean(
+    title || description || acceptanceCriteria
+  )
+
+  if (
+    hasContent &&
+    !window.confirm(
+      `Replace the current form contents with ${preview.ticketKey}? Unsaved edits will be lost.`,
+    )
+  ) {
+    return
+  }
+
+  setTitle(preview.title)
+  setDescription(preview.description)
+  setAcceptanceCriteria(preview.acceptanceCriteria)
+
+  setError('')
+  setSubmitted(null)
+}
+
   return (
   <>
-    <JiraRequirementForm />
+    <JiraRequirementForm
+      onUsePreview={handleUsePreview}
+      disabled={submitting}
+    />
 
     <div className="form-panel">
       <section className="requirement-panel">

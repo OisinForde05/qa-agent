@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 
-type JiraRequirementPreview = {
+export type JiraRequirementPreview = {
   ticketKey: string
   title: string
   description: string
@@ -22,7 +22,12 @@ function isJiraPreview(value: unknown): value is JiraRequirementPreview {
   )
 }
 
-function JiraRequirementForm() {
+type Props = {
+  onUsePreview: (preview: JiraRequirementPreview) => void
+  disabled: boolean
+}
+
+function JiraRequirementForm({ onUsePreview, disabled }: Props) {
   const [ticketKey, setTicketKey] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -173,6 +178,15 @@ function JiraRequirementForm() {
             {preview.acceptanceCriteria ||
               'Acceptance criteria have not been separated from the description. Review the ticket text above.'}
           </p>
+          <div className="jira-input-row">
+            <button
+              type="button"
+              disabled={disabled || loading}
+              onClick={() => onUsePreview(preview)}
+            >
+              Use this requirement
+            </button>
+          </div>
         </div>
       )}
     </section>
