@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import JiraRequirementForm from './JiraRequirementForm'
 import type { JiraRequirementPreview } from './JiraRequirementForm'
@@ -25,6 +25,7 @@ type RequirementFormProps = {
 
 function RequirementForm({ onSaved }: RequirementFormProps) {
   const [title, setTitle] = useState('')
+  const titleRef = useRef<HTMLInputElement>(null)
   const [description, setDescription] = useState('')
   const [acceptanceCriteria, setAcceptanceCriteria] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -136,6 +137,8 @@ function handleUsePreview(preview: JiraRequirementPreview) {
 
   setError('')
   setSubmitted(null)
+
+  titleRef.current?.focus()
 }
 
   return (
@@ -156,6 +159,7 @@ function handleUsePreview(preview: JiraRequirementPreview) {
 
           <label htmlFor="requirement-title">Title</label>
           <input
+            ref={titleRef}
             id="requirement-title"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
