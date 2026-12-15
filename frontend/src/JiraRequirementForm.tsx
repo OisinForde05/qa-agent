@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import useStoredInput from './useStoredInput'
 
 export type JiraRequirementPreview = {
   ticketKey: string
@@ -28,7 +29,7 @@ type Props = {
 }
 
 function JiraRequirementForm({ onUsePreview, disabled }: Props) {
-  const [ticketKey, setTicketKey] = useState('')
+  const [ticketKey, setTicketKey] = useStoredInput('qa-agent.jira.ticketKey')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [preview, setPreview] = useState<JiraRequirementPreview | null>(null)

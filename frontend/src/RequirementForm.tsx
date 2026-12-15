@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import JiraRequirementForm from './JiraRequirementForm'
 import type { JiraRequirementPreview } from './JiraRequirementForm'
+import useStoredInput from './useStoredInput'
 
 type Requirement = {
   id: number
@@ -24,10 +25,10 @@ type RequirementFormProps = {
 }
 
 function RequirementForm({ onSaved }: RequirementFormProps) {
-  const [title, setTitle] = useState('')
+  const [title, setTitle] = useStoredInput('qa-agent.requirement.title',)
   const titleRef = useRef<HTMLInputElement>(null)
-  const [description, setDescription] = useState('')
-  const [acceptanceCriteria, setAcceptanceCriteria] = useState('')
+  const [description, setDescription] = useStoredInput('qa-agent.requirement.description',)
+  const [acceptanceCriteria, setAcceptanceCriteria] = useStoredInput('qa-agent.requirement.acceptanceCriteria',)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState<Requirement | null>(null)
@@ -98,6 +99,11 @@ function RequirementForm({ onSaved }: RequirementFormProps) {
 
     const accepted: Requirement = await response.json()
     setSubmitted(accepted)
+
+    setTitle('')
+    setDescription('')
+    setAcceptanceCriteria('')
+
     onSaved()
   } catch {
     if (controller.signal.aborted) {
