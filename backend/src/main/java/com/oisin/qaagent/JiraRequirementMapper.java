@@ -5,9 +5,16 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
 import tools.jackson.databind.JsonNode;
+import java.util.regex.Pattern;
 
 @Component
 public class JiraRequirementMapper {
+
+    private static final Pattern CRITERIA_HEADING =
+        Pattern.compile("(?im)^\\h*acceptance\\h+criteria\\h*:?\\h*$");
+
+    private static final Pattern LIST_ITEM =
+        Pattern.compile("(?:[-*•]|\\d+\\.)\\h+\\S.*");
 
     public JiraRequirementPreview toPreview(JsonNode issue) {
         if (issue == null || !issue.isObject()) {
@@ -24,12 +31,27 @@ public class JiraRequirementMapper {
         String title = requiredText(fields.path("summary"));
         String description = readDescription(fields.path("description"));
 
-        return new JiraRequirementPreview(
-                ticketKey,
-                title,
-                description,
-                ""
-        );
+        return buildPreview(ticketKey, title, description);
+    }
+
+    private JiraRequirementPreview buildPreview(String ticketKey, String title, String description) {
+        String[] parts = CRITERIA_HEADING.split(description, -1);
+
+        if (parts.length == 2 && !parts[0].isBlank() && !parts[1].isBlank()) {
+            String criteria = parts[1].strip();
+
+            boolean isList = criteria.lines()
+                    .map(String::strip)
+                    .filter(line -> !line.isEmpty())
+                    .allMatch(line -> LIST_ITEM.matcher(line).matches());
+
+            if (isList) {
+                return new JiraRequirementPreview(
+                        ticketKey, title, parts[0].strip(), criteria);
+            }
+        }
+
+        return new JiraRequirementPreview(ticketKey, title, description, "");
     }
 
     private String readDescription(JsonNode description) {
